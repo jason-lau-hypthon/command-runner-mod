@@ -1,6 +1,6 @@
 import { View, div, svg } from "gpui-kit";
 import { v_flex, h_flex, InputState, Input, TextareaState, Textarea, Popover } from "gpui-base";
-import { run, theme, nextCommand, spaces, focused, home, readTextFile, writeTextFile, checking, exec } from "herdr";
+import { run, theme, settings, nextCommand, spaces, focused, home, readTextFile, writeTextFile, checking, exec } from "herdr";
 import { readCommands, writeCommands, readPackage } from "./project.js";
 
 const lockNames = ["bun.lock", "bun.lockb", "yarn.lock", "pnpm-lock.yaml", "package-lock.json", "npm-shrinkwrap.json"];
@@ -288,7 +288,10 @@ export default class CommandRunner extends View {
     return v_flex().id("command-runner").size_full().min_h(0).rounded(8).bg(t.surface).text_color(t.foreground)
       .track_focus(this.handle)
       .on_size_change((size, cx) => {
-        if (Math.abs(this.width - size.width) > 1) { this.width = size.width; cx.notify(); }
+        // Size callbacks report window pixels; element widths use unzoomed pixels.
+        const zoom = Number(settings().zoom) || 1;
+        const width = size.width / zoom;
+        if (Math.abs(this.width - width) > 1) { this.width = width; cx.notify(); }
       })
       .child(h_flex().h(46).flex_none().px(16).gap(12).items_center().border_b(1).border_color(t.border)
         .child(div().flex_1().text_size(14).font_semibold().child("Commands"))
