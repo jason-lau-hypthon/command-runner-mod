@@ -1,0 +1,3 @@
+# The global ignore file excludes *.md, so the install docs need re-including here.
+!README.md
+!RECIPE.md
