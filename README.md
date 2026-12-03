@@ -48,8 +48,10 @@ Then run the `layout.switch` command above.
 
 1. Click **Commands** in the top-right tab bar.
 2. Enter a name and a zsh command script, then click **Save command**.
-3. Select a project command or a package script and click **Run in new terminal**.
+3. Select a project command or a package script and click **Run in new terminal**. The Commands window closes so you can see the new tab.
 4. Click **Commands** again to close the window.
+
+Switching to another layout (or `Ctrl+Shift+L`) removes this layout's Commands button and closes the popup, because a mod only shows inside the layout that places it. The command palette still lists **Commands**, which opens the same window from any layout. Switching back to `main-command-runner` brings the button back.
 
 Commands are stored in `<projectFolder>/.herdr-mod/command-runner.json`, where the project folder is the git root of the terminal you are looking at (its own folder when it is not in a repository). Commit this file to share them with the project. The picker lists project commands first and scripts from the project's `package.json` second. Package scripts cannot be edited here. Nothing runs until you click Run.
 

@@ -13,11 +13,11 @@ A Herdr layout with a Commands window for saving and running named zsh scripts, 
 
 ## How it behaves
 
-- Click **Commands** to call `mod.open` for `command-runner`; clicking again closes the overlay. The button stops left-mouse-down propagation so it does not drag the window.
+- Click **Commands** to call `mod.open` for `command-runner`; clicking again closes the overlay. The button stops left-mouse-down propagation so it does not drag the window. A mod renders only in layouts that place it, so another layout shows no button and no popup; `mod.json` adds a **Commands** entry to the command palette, which opens the same overlay from any layout.
 - The rest of the customized tab bar retains shipped behavior: horizontal tab scrolling and wheel navigation, selecting, renaming, moving and closing tabs, the New tab menu, Files and Changes panels, and platform window controls.
 - Agent status in tabs retains shipped behavior: **working** shows a spinning indicator, **blocked** and **done** show their respective status dots, and idle adds no status indicator. Named tabs retain their names; eligible unnamed tabs follow the live agent title.
 - The command form requires a nonempty unique name and a nonempty script. Save creates or updates a command. Edit fills the form from the selected command; Cancel returns to a blank new-command form. Delete requires a second confirmation and cannot be undone.
-- Run validates that a saved command is selected, closes the picker, and opens a new terminal tab running `/bin/zsh -lic` with the script followed by `exec /bin/zsh -l`, so the shell stays open afterward.
+- Run validates that a saved command is selected, closes the picker, and opens a new terminal tab running `/bin/zsh -lic` with the script followed by `exec /bin/zsh -l`, so the shell stays open afterward. When the mod is shown as an overlay, it closes the overlay after starting the command so the new tab is visible.
 - Project commands are read from and written to `<projectFolder>/.herdr-mod/command-runner.json`, which can be committed. The project folder is the git root of the terminal you are looking at, so one space can hold tabs in several projects and a shell in a subfolder still writes one file per project. Switching the focused terminal or machine reloads the panel. Old `shared.json` commands are not migrated. Remote spaces are read-only because writes are local.
 - The picker lists project commands before package.json scripts, with headings when both exist. Package scripts cannot be edited or deleted. A supported `packageManager` takes precedence over lockfiles; one lockfile family selects its manager, no lockfile defaults to npm, and conflicting families require `packageManager`. Unsafe script names are excluded. Nothing runs without a click.
 - The picker supports selection and keyboard-oriented list option semantics. Focus and validation notices update live. The Commands mod reads project files and uses `exec` to list lockfiles. It makes no network calls or `hc` calls.
@@ -36,7 +36,7 @@ A Herdr layout with a Commands window for saving and running named zsh scripts, 
 
 ## Watch out
 
-- The button lives in a cloned tab bar, not in the Commands overlay itself; an overlay cannot render a launcher in the main window while it is closed. Install both mods and the layout together.
+- The button lives in a cloned tab bar, not in the Commands overlay itself; an overlay cannot render a launcher in the main window while it is closed. Install both mods and the layout together. After switching to another layout, the button and panel are gone until you switch back; the palette entry still opens the Commands window, because it is app-level rather than layout-level.
 - Built and tested against Herdr 0.1.16. A future shipped tab bar or layout may gain behavior that this clone does not automatically inherit.
 - The layout assumes Herdr's standard shipped mods are present. Commands run through the user's zsh environment and can themselves have any effects the entered script requests.
 - Project command files travel with the project; old shared state is not migrated.

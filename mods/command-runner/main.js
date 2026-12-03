@@ -1,6 +1,6 @@
 import { View, div, svg } from "gpui-kit";
 import { v_flex, h_flex, InputState, Input, TextareaState, Textarea, Popover } from "gpui-base";
-import { run, theme, settings, nextCommand, spaces, focused, home, readTextFile, writeTextFile, checking, exec } from "herdr";
+import { run, theme, settings, nextCommand, spaces, focused, home, readTextFile, writeTextFile, checking, exec, props, closeOverlay } from "herdr";
 import { readCommands, writeCommands, readPackage } from "./project.js";
 
 const lockNames = ["bun.lock", "bun.lockb", "yarn.lock", "pnpm-lock.yaml", "package-lock.json", "npm-shrinkwrap.json"];
@@ -211,6 +211,9 @@ export default class CommandRunner extends View {
       folder: this.project.folder,
       argv: ["/bin/zsh", "-lic", `${command.script}\nexec /bin/zsh -l`],
     });
+    // Close the popup so the new tab is visible; the panel copy has no overlay id.
+    const overlay = props().overlay;
+    if (overlay) closeOverlay(overlay);
   }
 
   button(id, label, action, options = {}) {
